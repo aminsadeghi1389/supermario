@@ -2,7 +2,6 @@ name: Android Build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,13 +31,16 @@ jobs:
       - name: Upload 7-day build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: supermario-release-${{ github.ref_name }}
+          name: supermario-release-v1.0.0
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 7
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish GitHub Release v1.0.0
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.0.0
+          target_commitish: main
+          name: Super Mario Coin Rush v1.0.0
           generate_release_notes: true
           files: app/build/outputs/apk/release/*.apk
